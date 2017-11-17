@@ -46,6 +46,8 @@ Folgende Ordnerstrukturen werden vom Projekt erzeugt oder genutzt.
 		- **\Backgrounds** - Hier liegen alle Hintergrundbilder für den Client
 		- **\Client** - Hier liegen alle Basisdaten, die nur für den Client benötigt werden.
 		- **\ClientContent** - Hier liegen alle Daten, die später in Asset.dat untergebracht werden.
+		- **\Update** - Beinhaltet alle Dateien, die UpdateClient benötigt
 		- **ilweb.php** - Ein Apache-PHP Dokument, welcher den Anschluss an die Webdaten gewährleistet
+		- **[IlarosLauncher.Update.exe]** - Der kleine Updater, der vom Nutzer zuerst erstellt werden muss
 	- **dummy.exe** - Keine Bedeutung. Kann ignoriert werden.
 	- **MoveData.bat** - Kopiert alle Ausgaben aus Source in die jeweiligen Ordner und sortiert alles
