@@ -47,6 +47,7 @@ Folgende Ordnerstrukturen werden vom Projekt erzeugt oder genutzt.
 		- **\Client** - Hier liegen alle Basisdaten, die nur für den Client benötigt werden.
 		- **\ClientContent** - Hier liegen alle Daten, die später in Asset.dat untergebracht werden.
 		- **\Update** - Beinhaltet alle Dateien, die UpdateClient benötigt
+		- **[\Versions]** - Speichert alle Informationen zu den jeweiligen Versionsnummern - Dieser Ordner wird von ilweb.php automatisch erzeugt und verwaltet.
 		- **ilweb.php** - Ein Apache-PHP Dokument, welcher den Anschluss an die Webdaten gewährleistet
 		- **[IlarosLauncher.Update.exe]** - Der kleine Updater, der vom Nutzer zuerst erstellt werden muss
 	- **dummy.exe** - Keine Bedeutung. Kann ignoriert werden.
