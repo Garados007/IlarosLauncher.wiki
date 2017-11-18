@@ -8,7 +8,7 @@ Folgende Ordnerstrukturen werden vom Projekt erzeugt oder genutzt.
 		- **fileinfo.exe** - Diese Anwendung liefert Versionsnummern von Programmen
 	- **\Content** - Hier werden Inhalte gespeichert
 		- **\Images** - Hier werden die Hintergründe gespeichert
-		- **Asset.dat** - Hier sind alle anderen Inhalte zusammengefasst gespeichert
+		- **Asset.csf** - Hier sind alle anderen Inhalte zusammengefasst gespeichert
 	- **\Temp** - Existiert nur, wenn %TEMP% nicht verwendet werden soll. Hat gleiche Funktionen wie %TEMP%
 	- **IlarosLauncher.exe** - Der eigentliche Launcher
 	- **IlarosLauncher.Update.exe** - Kann Updates herunterladen, wenn aktiviert kopiert es sich nach %TEMP%
@@ -45,7 +45,7 @@ Folgende Ordnerstrukturen werden vom Projekt erzeugt oder genutzt.
 	- **\Web** - Hier liegen alle Dateien, die auf dem Webserver unterzubringen sind
 		- **\Backgrounds** - Hier liegen alle Hintergrundbilder für den Client
 		- **\Client** - Hier liegen alle Basisdaten, die nur für den Client benötigt werden.
-		- **\ClientContent** - Hier liegen alle Daten, die später in Asset.dat untergebracht werden.
+		- **\ClientContent** - Hier liegen alle Daten, die später in Asset.csf untergebracht werden.
 		- **\Update** - Beinhaltet alle Dateien, die UpdateClient benötigt
 		- **[\Versions]** - Speichert alle Informationen zu den jeweiligen Versionsnummern - Dieser Ordner wird von ilweb.php automatisch erzeugt und verwaltet.
 		- **ilweb.php** - Ein Apache-PHP Dokument, welcher den Anschluss an die Webdaten gewährleistet
