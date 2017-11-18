@@ -26,7 +26,7 @@ Folgende Ordnerstrukturen werden vom Projekt erzeugt oder genutzt.
 	- **\IlarosLauncher**
 		- **settings.ini** - Alle Nutzereinstellungen
 
-# Ordnerstruktur in Asset.dat
+# Ordnerstruktur in Asset.csf
 
 - **\Rootverzeichnis**
 	- **\web** - Alle Seiten für die Webseitendarstellung
