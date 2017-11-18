@@ -12,7 +12,7 @@ Der Launcher wird auf dem Port 45789 gestartet, also ist die URL für den Zugrif
 
 ## GET /web/...
 
-Hier werden 1:1 alle Einträge aus Asset.dat/web übertragen. Diese Inhalte können nur durch den Serverbetreiber über Updates bespielt werden.
+Hier werden 1:1 alle Einträge aus Asset.dat/csf übertragen. Diese Inhalte können nur durch den Serverbetreiber über Updates bespielt werden.
 
 ## GET /ready/
 
