@@ -1,3 +1,13 @@
+# Inhalt
+
+1. [GET /web/...](#get-web)
+2. [GET /ready/](#get-ready)
+3. [GET /news/](#get-news)
+4. [GET /settings/](#get-settings)
+5. [POST /settings/](#post-settings)
+
+# Launcher Web API
+
 Der Launcher wird auf dem Port 45789 gestartet, also ist die URL für den Zugriff: http://localhost:45789/. Eine verschlüsselte Verbindung über SSH wird nicht bereitgestellt, da es nur für den lokalen Computer gedacht ist. Eine Verbindung nach außen zu anderen Computern über diese Schnittstelle wird nicht unterstützt oder erlaubt. Theoretisch können aber mehrere Web-Clients eine Verbindung zu dieser API aufnehmen.
 
 ## GET /web/...
