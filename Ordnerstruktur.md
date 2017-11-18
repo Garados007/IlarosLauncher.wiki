@@ -35,6 +35,7 @@ Folgende Ordnerstrukturen werden vom Projekt erzeugt oder genutzt.
 		- **\js** - JavaScript Dateien
 		- **\img** - Bilder
 	- **\modules** - Alle eingebauten und fertig konfigurierten Module (nur vom Server bestimmbar)
+	- **mimetypes.ini** - Alle MIME Informationen für den integrierten Webserver
 	- **settings.ini** - Alle globalen Konfigurationseinstellungen (Server, Module, etc.)
 
 # Ordnerstruktur im Buildverzeichnis
