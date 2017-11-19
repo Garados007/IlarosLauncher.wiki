@@ -3,12 +3,10 @@ Folgende Ordnerstrukturen werden vom Projekt erzeugt oder genutzt.
 # Speicherordner beim Nutzer
 
 - **\Rootverzeichnis**
-	- **\Tools** - Hier werden einige Werkzeuge abgelegt, die auch vom Updater genutzt werden
-		- **compacthelper.exe** - Diese Anwendung packt Dateien zu einer zusammen
-		- **fileinfo.exe** - Diese Anwendung liefert Versionsnummern von Programmen
 	- **\Content** - Hier werden Inhalte gespeichert
 		- **Asset.csf** - Hier sind alle anderen Inhalte zusammengefasst gespeichert
-	- **\Temp** - Existiert nur, wenn %TEMP% nicht verwendet werden soll. Hat gleiche Funktionen wie %TEMP%
+	- **\Temp** - Existiert nur, wenn %TEMP% nicht verwendet werden soll. Hat gleiche Funktionen wie %TEMP%		- 	- **compacthelper.exe** - Diese Anwendung packt Dateien zu einer zusammen
+	- **fileinfo.exe** - Diese Anwendung liefert Versionsnummern von Programmen
 	- **IlarosLauncher.exe** - Der eigentliche Launcher
 	- **IlarosLauncher.Update.exe** - Kann Updates herunterladen, wenn aktiviert kopiert es sich nach %TEMP%
 	- **[libs]** - Diverse Bibliotheken
