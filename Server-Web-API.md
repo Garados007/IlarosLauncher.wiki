@@ -25,14 +25,14 @@ Gibt einem die komplette Liste aller Dateien mit deren Versionsnummern als JSON 
   "date": 1290129102912,
   "modules": [
     {
-      "path": "/Client/IlarosLauncher.exe",
+      "path": "Client/IlarosLauncher.exe",
       "version": "1.89.3",
       "name": "IlarosLauncher.exe"
     }
   ],
   "ressources": [
     {
-      "path": "/ClientContent/web/css/styles.css",
+      "path": "ClientContent/web/css/styles.css",
       "hash": "ae165165131fb643561",
       "name": "styles.css"
     }
@@ -50,21 +50,21 @@ Verhält sich so wie `?mode=changes` mit dem Unterschied, dass nur Änderungen a
   "date": 1290129102912,
   "modules": [
     {
-      "path": "/Client/IlarosLauncher.exe",
+      "path": "Client/IlarosLauncher.exe",
       "version": "1.89.3",
       "name": "IlarosLauncher.exe"
     }
   ],
   "ressources": [
     {
-      "path": "/ClientContent/web/css/styles.css",
+      "path": "ClientContent/web/css/styles.css",
       "hash": "ae165165131fb643561",
       "name": "styles.css"
     }
   ],
   "deleted": [
     {
-      "path": "/ClientContent/web/css/allstyles.css",
+      "path": "ClientContent/web/css/allstyles.css",
       "name": "allstyles.css"
     }
   ]
