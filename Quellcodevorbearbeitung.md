@@ -1,3 +1,20 @@
+## Inhalt
+
+1. [Allgemeines](#allgemeines)
+2. [Dokumentation von $](#dokumentation-von-)
+    1. [$.GetParam : Dictionary](#getparam--dictionary)
+    2. [$.lget(url: String) : String](#lgeturl-string--string)
+    3. [$.LocalGet(url: String) : String](#localgeturl-string--string)
+    4. [$.Now : Date](#now--date)
+    5. [$.w(text: String)](#wtext-string)
+    6. [$.WebGet(url: String) : String](#webgeturl-string--string)
+    7. [$.WebPost(url: String, value: JsObject) : String](#webposturl-string-value-jsobject--string)
+    8. [$.wget(url: String) : String](#wgeturl-string--string)
+    9. [$.wpost(url: String, value: JsObject) : String](#wposturl-string-value-jsobject--string)
+    10. [$.Write(text: String)](#writetext-string)
+
+## Allgemeines
+
 Im Webserver des Launchers ist ein Bearbeitungsschritt eingebaut, der bestimmte Dateiformate nochmal extra nachbearbeitet bevor diese an die Oberfläche geschickt werden. Hier werden alle Dateien mit der Endung `.js.html`, `.js.htm` oder `.jsh` diesem Bearbeitungsschritt unterzogen.
 
 Hier wird, ähnlich wie bei PHP, an bestimmten Stellen JavaScript Code ausgeführt, der die Ausgabe in vielfältiger Weise bearbeiten kann. Dieser JavaScript Code wird zwischen `<?JS` und `?>` eingebaut. Eine Ausgabe sieht dann zum Beispiel so aus:
@@ -28,7 +45,7 @@ if ($.GetParam.ContainsKey("mode"))
 
 ### $.lget(url: String) : String
 
-Kurzschreibweise zu `$.LocalGet`.
+Kurzschreibweise zu [`$.LocalGet`](#localgeturl-string--string).
 
 ### $.LocalGet(url: String) : String
 
@@ -48,7 +65,7 @@ $.w($.Now);
 
 ### $.w(text: String)
 
-Kurzschreibweise zu `$.Write`.
+Kurzschreibweise zu [`$.Write`](#writetext-string).
 
 ### $.WebGet(url: String) : String
 
@@ -69,11 +86,11 @@ $.w($.WebPost("/account/", { username: "funny", password: "name" }));
 
 ### $.wget(url: String) : String
 
-Kurzschreibweise zu `$.WebGet`.
+Kurzschreibweise zu [`$.WebGet`](#webgeturl-string--string).
 
 ### $.wpost(url: String, value: JsObject) : String
 
-Kurzschreibweise zu `$.WebPost`.
+Kurzschreibweise zu [`$.WebPost`](#webposturl-string-value-jsobject--string).
 
 ### $.Write(text: String)
 
