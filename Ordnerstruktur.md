@@ -14,7 +14,6 @@ Folgende Ordnerstrukturen werden vom Projekt erzeugt oder genutzt.
 - **%TEMP%** - hier werden Daten nur kurzfristig abgelegt und bald darauf wieder gelöscht
 	- **\IlarosLauncher**
 		- **\Downloads** - hier wird alles gespeichert, kurz nachdem es heruntergeladen wurde
-		- **\Build** - hier werden alle Buildergebnisse gespeichert, kurz bevor es ins Rootverzeichnis kopiert wird
 		- **IlarosLauncher.Update.exe** - Das ist ein kleines Programm, welches den UpdateClient herunterlädt und ausführt
 		- **IlarosLauncher.UpdateClient.exe** - Das ist der eigentliche Updater bzw. Downloader und Installer
 		- **[libs]** - Diverse Bibliotheken
