@@ -26,6 +26,7 @@ Der Aufbau des JSONs folgt nach folgendem Muster:
 
 ```json
 {
+  "token": "2380023892389ae2",
   "events": [
     {
       "id": 71,
@@ -39,6 +40,8 @@ Der Aufbau des JSONs folgt nach folgendem Muster:
 ```
 
 Hierbei wird die ID von Eintrag zu Eintrag immer um 1 inkrementiert. Sollte ein Eintrag eintreffen mit dem gleichem Typ und Key wie ein bestehender Eintrag, so wird der Alte gelöscht. So hat man immer nur die neusten Events zu jeder Kategorie und nicht den kompletten Verlauf.
+
+Zusätzlich wird ein Token mitgeliefert. Beim nächsten Aufruf muss man den Token wie folgt mitgeben: `/news/?token=tokencode` (`tokencode` entspricht hier dem Wert des Tokens). Dann bekommt man nur noch die Liste an Einträgen, die sich seit dem letzten Aufruf geändert haben. Der Token wird dann wieder unverändert mitgeschickt. Sollte man einen ungültigen Token verwenden, so wird dieser einfach erstellt und man erhält die komplette Liste. Wird ein Token seit 30 Sekunden nicht mehr abgefragt, so wird dieser gelöscht.
 
 Für den Type der Einträge gilt folgende Liste:
 
