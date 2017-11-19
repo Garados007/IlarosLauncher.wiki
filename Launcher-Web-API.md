@@ -68,9 +68,9 @@ Der Wert kann hierbei Int, Float, String oder Bool sein. Bei den Einstellungen s
 
 | Gruppe | Einstellung | Wertetyp | Standartwert | Bescheibung |
 |----------|------------------------|----------|--------------|--------------------------------------------------------------|
-| `update` | `search-backgrounds` | bool | true | Sucht automatisch nach Hintergrundbildern |
 | `update` | `download-backgrounds` | bool | true | Downloadet automatisch neue Hintergrundbilder |
-| `update` | `search-for-updates` | bool | true | Sucht automatisch nach neuen Updates |
+| `update` | `search-updates` | bool | true | Sucht automatisch nach neuen Updates |
+| `update` | `download-updates` | bool | true | Downloadet automatisch neue Updates |
 | `user` | `username` | string | null | Der aktuelle Nutzername, der für das Autovoting genutzt wird |
 | `wow` | `path` | string | null | Der Pfad der aktuellen WoW Installation |
 
