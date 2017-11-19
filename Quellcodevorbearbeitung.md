@@ -30,7 +30,7 @@ Hier wird, ähnlich wie bei PHP, an bestimmten Stellen JavaScript Code ausgefüh
 </html>
 ```
 
-Dem JavaScript Code stehen alle Standardfunktionen nach dem ECMA 5.1 Standard zur Verfügung. Zusätzlich steht noch ein Objekt `$` bereit, der einen weitere Funktionen zur Verarbeitung bereitstellt.
+Dem JavaScript Code stehen alle Standardfunktionen nach dem ECMA 5.1 Standard zur Verfügung. Zusätzlich steht noch ein Objekt `$` bereit, der einem weitere Funktionen zur Verarbeitung bereitstellt.
 
 Der JavaScript Code kann auch dazu dienen um bestimmte Codeausschnitte nur unter bestimmten Bedingungen auszugeben, wie hier zu sehen ist:
 
@@ -44,7 +44,7 @@ Der JavaScript Code kann auch dazu dienen um bestimmte Codeausschnitte nur unter
 </div>
 ```
 
-Man kann sich das so vorstellen, als ob der HTML Code als spezieller JS Syntax an die jeweiligen Stellen im JavaScript Code eingebettet und nur an den bestimmten Stellen ausgegeben wird.
+Man kann sich das so vorstellen, als ob der HTML Code als spezieller JS Syntax an die jeweiligen Stellen im JavaScript Code eingebettet und nur dann ausgegeben wird, wenn die jeweilige Stelle in der Ausführung erreicht wurde.
 
 ## Dokumentation von $
 
