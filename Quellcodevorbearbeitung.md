@@ -32,6 +32,20 @@ Hier wird, ähnlich wie bei PHP, an bestimmten Stellen JavaScript Code ausgefüh
 
 Dem JavaScript Code stehen alle Standardfunktionen nach dem ECMA 5.1 Standard zur Verfügung. Zusätzlich steht noch ein Objekt `$` bereit, der einen weitere Funktionen zur Verarbeitung bereitstellt.
 
+Der JavaScript Code kann auch dazu dienen um bestimmte Codeausschnitte nur bestimmten Bedingungen auszugeben, wie hier zu sehen ist:
+
+```html
+<div class="login-area">
+  <?JS if (userLogin) { ?>
+    <div class="logout">Logout</div>
+  <? } else { ?>
+    <div class="login">Login</div>
+  <? } ?>
+</div>
+```
+
+Man kann sich das so vorstellen, als ob der HTML Code als spezieller JS Syntax an die jeweiligen Stellen im JavaScript Code eingebettet und nur an den bestimmten Stellen ausgegeben wird.
+
 ## Dokumentation von $
 
 ### $.GetParam : Dictionary
