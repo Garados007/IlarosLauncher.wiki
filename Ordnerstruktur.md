@@ -7,7 +7,6 @@ Folgende Ordnerstrukturen werden vom Projekt erzeugt oder genutzt.
 		- **compacthelper.exe** - Diese Anwendung packt Dateien zu einer zusammen
 		- **fileinfo.exe** - Diese Anwendung liefert Versionsnummern von Programmen
 	- **\Content** - Hier werden Inhalte gespeichert
-		- **\Images** - Hier werden die Hintergründe gespeichert
 		- **Asset.csf** - Hier sind alle anderen Inhalte zusammengefasst gespeichert
 	- **\Temp** - Existiert nur, wenn %TEMP% nicht verwendet werden soll. Hat gleiche Funktionen wie %TEMP%
 	- **IlarosLauncher.exe** - Der eigentliche Launcher
@@ -24,6 +23,8 @@ Folgende Ordnerstrukturen werden vom Projekt erzeugt oder genutzt.
 
 - **%APPDATA%** - Hier werden Nutzereinstellungen dauerhaft abgelegt. Falls nicht gewünscht, dann im Rootverzeichnis
 	- **\IlarosLauncher**
+		- **\Content** - Hier werden Inhalte gespeichert
+			- **\Images** - Hier werden die Hintergründe gespeichert
 		- **settings.ini** - Alle Nutzereinstellungen
 
 # Ordnerstruktur in Asset.csf
