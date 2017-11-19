@@ -32,7 +32,7 @@ Hier wird, ähnlich wie bei PHP, an bestimmten Stellen JavaScript Code ausgefüh
 
 Dem JavaScript Code stehen alle Standardfunktionen nach dem ECMA 5.1 Standard zur Verfügung. Zusätzlich steht noch ein Objekt `$` bereit, der einen weitere Funktionen zur Verarbeitung bereitstellt.
 
-Der JavaScript Code kann auch dazu dienen um bestimmte Codeausschnitte nur bestimmten Bedingungen auszugeben, wie hier zu sehen ist:
+Der JavaScript Code kann auch dazu dienen um bestimmte Codeausschnitte nur unter bestimmten Bedingungen auszugeben, wie hier zu sehen ist:
 
 ```html
 <div class="login-area">
