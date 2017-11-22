@@ -113,7 +113,7 @@ Diese Methode ruft allgemeine Informationen zum lokalen Dateisystem ab. Der abso
       "modified": "2017-03-11T18:05:00",
       "size": 18800000,
       "sizet": "18,8 MB",
-      "types": [ "wow", "app" ]
+      "types": [ "wow", "app", ".exe" ]
     }
   ]
 ```
