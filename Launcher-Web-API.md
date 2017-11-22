@@ -157,3 +157,5 @@ strict aktiv:
 Filter=app,.exe,!img  ignoriert: [img], [app], [.exe], [.txt],
                       Ausgabe:   [app,.exe], [app,.exe,wow]
 ```
+
+Achtung: Bei Verwendung von `all` passt jede Datei (abhängig vom strict). Bei Verwendung von `!all` passt keine Datei mehr.
