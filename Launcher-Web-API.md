@@ -5,6 +5,7 @@
 3. [GET /news/](#get-news)
 4. [GET /settings/](#get-settings)
 5. [POST /settings/](#post-settings)
+6. [GET /dir/...](#get-dir)
 
 # Launcher Web API
 
@@ -83,3 +84,56 @@ setting=Einstellungsname
 value=Neuer Wert
 type=Der Typ des neuen Werts (nur int, float, bool, string)
 ```
+
+## GET /dir/...
+
+Diese Methode ruft allgemeine Informationen zum lokalen Dateisystem ab. Der absolute Pfad im Dateisystem wird einfach an das `/dir/` angehangen. Zusätzliche Parameter sind als GET-Parameter definierbar. Die Rückgabe erfolgt im JSON-Format wie z.B. hier:
+
+```json
+{
+  "url": "/dir/c/wow/client",
+  "path": "C:\\wow\\client",
+  "name": "client",
+  "created": "2017-03-11T18:05:00",
+  "modified": "2017-04-03T16:00:14",
+  "dirs": [
+    {
+      "url": "/dir/c/wow/client/data",
+      "path": "C:\\wow\\client\\data",
+      "name": "data",
+      "created": "2017-03-11T18:05:00",
+      "modified": "2017-03-11T18:05:00"
+    }
+  ],
+  "files": [
+    {
+      "path": "C:\\wow\\client\\wow.exe",
+      "name": "wow.exe",
+      "created": "2017-03-11T18:05:00",
+      "modified": "2017-03-11T18:05:00",
+      "size": 18800000,
+      "sizet": "18,8 MB",
+      "types": [ "wow", "app" ]
+    }
+  ]
+```
+
+Diese Schnittstelle kann einem einige Informationen zu den lokalen Dateien und Ordnern liefern. Ist ein Ordner oder Datei durch Sicherheitsebenen nicht lesbar oder versteckt, so werden diese ignoriert. Folgende Übersicht gilt bei den optionalen Parametern:
+
+| Parameter | Werte | Default | Beschreibung |
+|---|---|---|---|
+| `files` | `true`, `false` | `true` | Bestimmt, ob in der Ausgabe auch Dateien aufgelistet werden |
+| `dir` | `true`, `false` | `true` | Bestimmt, ob in der Ausgabe auch Ordner aufgelistet werden |
+| `filter` | siehe unten | `all` | Die Angabe der Typen von Dateien, die nur in der Ausgabe sichtbar sind |
+| `details` | `true`, `false` | `true` | Zusätzliche Daten wie Datumsstempel oder Dateigrößen werden mitgeliefert |
+| `emptydirs` | `true`, `false` | `true` | Leere Ordner sind in der Ausgabe mit enthalten |
+
+Folgende Filter sind für die Typen erlaubt. Will man mehrere Filter auswählen, so werden diese mit einem Komma getrennt aufgeschrieben. So ein Filter ausgeschlossen werden, so muss ein `!` vor dem Filter selbst notiert werden.
+
+| Filter | Dateien | Beschreibung |
+|---|---|---|
+| `all` | Alle Dateien | Alle Dateien werden ausgewählt und passen auf diesen Filter |
+| `wow` | WoW-Anwendung | Nur die WoW-Anwendung können mit diesen Filter gefunden werden |
+| `app` | Anwendungen | Beliebige Anwendungen (*.exe, *.jar, *.jad) |
+| `img` | Bilder | Bilddateien (*.png, *.pneg, *.jpg, *.jpeg *.gif, *.tiff, *.ico) |
+| `.`Endung | Dateien nach Endung | Mit dem Präfix `.` kann nach einer bestimmten Dateiendung gesucht werden |
