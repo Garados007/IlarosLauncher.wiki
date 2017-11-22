@@ -137,3 +137,5 @@ Folgende Filter sind für die Typen erlaubt. Will man mehrere Filter auswählen,
 | `app` | Anwendungen | Beliebige Anwendungen (*.exe, *.jar, *.jad) |
 | `img` | Bilder | Bilddateien (*.png, *.pneg, *.jpg, *.jpeg *.gif, *.tiff, *.ico) |
 | `.`Endung | Dateien nach Endung | Mit dem Präfix `.` kann nach einer bestimmten Dateiendung gesucht werden |
+
+Bei dem Filter der Dateien wird jede Datei nach ihrer Filtergruppe eingeordnet und dann wird mit dem aktuellen Filter eine Schnittmenge gebildet. Ist eine Negativregel oder keine Positivregel enthalten, so wird diese Datei ignoriert und nicht ausgegeben. Nur bei keiner Negativregel und mindestens einer Positivregel wird sie mit ausgegeben.
