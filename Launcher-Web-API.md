@@ -125,6 +125,7 @@ Diese Schnittstelle kann einem einige Informationen zu den lokalen Dateien und O
 | `files` | `true`, `false` | `true` | Bestimmt, ob in der Ausgabe auch Dateien aufgelistet werden |
 | `dir` | `true`, `false` | `true` | Bestimmt, ob in der Ausgabe auch Ordner aufgelistet werden |
 | `filter` | siehe unten | `all` | Die Angabe der Typen von Dateien, die nur in der Ausgabe sichtbar sind |
+| `strict` | `true`, `false` | `false` | Aktiviert den strengen Filter |
 | `details` | `true`, `false` | `true` | Zusätzliche Daten wie Datumsstempel oder Dateigrößen werden mitgeliefert |
 | `emptydirs` | `true`, `false` | `true` | Leere Ordner sind in der Ausgabe mit enthalten |
 
@@ -138,4 +139,21 @@ Folgende Filter sind für die Typen erlaubt. Will man mehrere Filter auswählen,
 | `img` | Bilder | Bilddateien (*.png, *.pneg, *.jpg, *.jpeg *.gif, *.tiff, *.ico) |
 | `.`Endung | Dateien nach Endung | Mit dem Präfix `.` kann nach einer bestimmten Dateiendung gesucht werden |
 
-Bei dem Filter der Dateien wird jede Datei nach ihrer Filtergruppe eingeordnet und dann wird mit dem aktuellen Filter eine Schnittmenge gebildet. Ist eine Negativregel oder keine Positivregel enthalten, so wird diese Datei ignoriert und nicht ausgegeben. Nur bei keiner Negativregel und mindestens einer Positivregel wird sie mit ausgegeben.
+Bei dem Filter der Dateien wird jede Datei nach ihrer Filtergruppe eingeordnet und dann wird mit dem aktuellen Filter eine Schnittmenge gebildet. Dann erfolgt eine Einordnung nach folgendem Schema:
+
+| Strenger Filter | Schnittmenge | Status |
+|---|---|---|
+| inaktiv | min. ein Negativfilter oder kein Positivfilter | ignoriert |
+| inaktiv | kein Negativfilter und mindestens ein Positivfilter | Ausgabe |
+| aktiv | min. ein Negativfilter oder deckungsgleiche Positivfilter | ignoriert |
+| aktiv | kein Negativfilter und alle Positivfilter deckungsgleich | Ausgabe |
+
+Beispiel:
+```
+strict inaktiv:
+Filter=app,!img       ignoriert: [img], [app,img], [.txt]
+                      Ausgabe:   [app], [app, .txt]
+strict aktiv:
+Filter=app,.exe,!img  ignoriert: [img], [app], [.exe], [.txt],
+                      Ausgabe:   [app,.exe], [app,.exe,wow]
+```
