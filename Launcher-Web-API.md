@@ -151,8 +151,8 @@ Bei dem Filter der Dateien wird jede Datei nach ihrer Filtergruppe eingeordnet u
 Beispiel:
 ```
 strict inaktiv:
-Filter=app,!img       ignoriert: [img], [app,img], [.txt]
-                      Ausgabe:   [app], [app, .txt]
+Filter=app,.exe,!img  ignoriert: [img], [app,img], [.txt]
+                      Ausgabe:   [app], [app,.jar], [app,.exe]
 strict aktiv:
 Filter=app,.exe,!img  ignoriert: [img], [app], [.exe], [.txt],
                       Ausgabe:   [app,.exe], [app,.exe,wow]
