@@ -95,7 +95,8 @@ Diese Methode ruft allgemeine Informationen zum lokalen Dateisystem ab. Der abso
   "path": "C:\\wow\\client",
   "name": "client",
   "created": "2017-03-11T18:05:00",
-  "modified": "2017-04-03T16:00:14",
+  "modified": "2017-04-03T16:00:14",  
+  "parent": "/dir/c/wow",
   "dirs": [
     {
       "url": "/dir/c/wow/client/data",
