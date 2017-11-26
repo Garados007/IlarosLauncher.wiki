@@ -53,6 +53,7 @@ Für den Type der Einträge gilt folgende Liste:
 | `vote` | plattform-id | false, true | Ein Vote wurde über das jeweilige System abgegeben. Falls es Fehler gab, so steht dort false. |
 | `bgup` | null | int | Es wurden neue Hintergründe auf dem Server gefunden. Zudem wird mitgeliefert, wie viele neue es gibt. |
 | `bgdl` | id | false, true | Ein Hintergrund wurde heruntergeladen. Die ID gibt an, welcher Hintergrund das genau ist. Wenn es bei dem Download Probleme gab, so wird einfach false angegeben. |
+| `uset` | ["Gruppe", "Schlüssel"] | int, float, bool, string | Eine Benutzereinstellung hat sich geändert. |
 
 ## GET /settings/
 
