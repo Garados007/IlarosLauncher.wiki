@@ -6,6 +6,7 @@
 4. [?mode=current-version](#modecurrentversion)
 5. [?mode=installer](#modeinstaller)
 6. [?mode=bgcount](#modebgcount)
+7. [?mode=bglist](#modebglist)
 
 # Server Web API
 
@@ -86,3 +87,7 @@ Packt alle Dateien in `/Update/` in eine ZIP Datei zusammen und liefert diese al
 ## ?mode=bgcount
 
 Liefert einem die Anzahl der gespeicherten Hintergründe.
+
+## ?mode=bglist
+
+Liefert einem die komplette Liste aller gespeicherten Hintergründe. Die Liste besteht nur aus Dateinamen im Bezug zum `Backgrounds`-Ordner, welche alle durch einen Zeilenumbruch getrennt sind. Die letzte Zeile ist dabei immer leer. Bei den Dateinamen wird nicht nochmal extra überprüft, ob das auch wirklich Bilder sind.
