@@ -18,7 +18,7 @@ Es wird die aktuelle ilweb.php - Versionsnummer als Ganzzahl zurückgegeben. Sie
 
 ## ?mode=changes
 
-Gibt einem die komplette Liste aller Dateien mit deren Versionsnummern als JSON zurück. Die Pfade der Dateien sind alle relativ gesehen zu der ilweb.php. Es werden nur Dateien betrachtet, die in `/Client/` und `/ClientContent/` stehen. Die Rückgabe sieht zum Beispiel so aus:
+Gibt einem die komplette Liste aller Dateien mit deren Versionsnummern als JSON zurück. Die Pfade der Dateien sind alle relativ gesehen zu der ilweb.php. Es werden nur Dateien betrachtet, die in `/Client/`, `/ClientContent/` und `/Update/` stehen. Die Rückgabe sieht zum Beispiel so aus:
 
 ```json
 {
