@@ -49,6 +49,7 @@ Folgende Ordnerstrukturen werden vom Projekt erzeugt oder genutzt.
 		- **\Update** - Beinhaltet alle Dateien, die UpdateClient benötigt
 		- **[\Versions]** - Speichert alle Informationen zu den jeweiligen Versionsnummern - Dieser Ordner wird von ilweb.php automatisch erzeugt und verwaltet.
 		- **ilweb.php** - Ein Apache-PHP Dokument, welcher den Anschluss an die Webdaten gewährleistet
+		- **version-manager.php** - Ein Apache-PHP Dokument, welches zusätzliche Klassen zur Versionierung für ilweb.php bereitstellt.
 		- **[IlarosLauncher.Update.exe]** - Der kleine Updater, der vom Nutzer zuerst erstellt werden muss
 	- **dummy.exe** - Keine Bedeutung. Kann ignoriert werden.
 	- **MoveData.bat** - Kopiert alle Ausgaben aus Source in die jeweiligen Ordner und sortiert alles
