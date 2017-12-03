@@ -37,6 +37,40 @@ Bei dem Launcher gibt es ständig wechselnde Hintergründe. Diese werden alle au
 
 Wird nur bei der externen Bildquelle verwendet.
 
-Hier gibt man den kompletten Link an, der nur eine Zahl zurückliefert, wie viele Bilder verfügbar sind. Der Launcher vergleicht diese Zahl mit seiner eigenen und entscheidet dann danach, ob es noch weitere Bider existieren. Der Link kann GET-Parameter über ´?´ enthalten
+Hier gibt man den kompletten Link an, der nur eine Zahl zurückliefert, wie viele Bilder verfügbar sind. Der Launcher vergleicht diese Zahl mit seiner eigenen und entscheidet dann danach, ob es noch weitere Bider existieren. Der Link kann GET-Parameter über `?` enthalten
 
-### 
+### Dateilink
+
+Wird nur bei der externen Bildquelle verwendet.
+
+Hier wird der komplett Link zu den Bilddateien angegeben. Der Name des Bildes selber wird auch mit angegeben und an der Stelle, wo dann die Nummer des Bildes steht, wird ein `{0}` eingefügt. Der Launcher ersetzt dann dieses Symbol durch die jeweilige Bildnummer und versucht es dann herunterzuladen. Der Link kann auch GET-Parameter über `?` enthalten und `{0}` kann auch darin enthalten sein.
+
+Will man festlegen, dass eine bestimmte Anzahl an Ziffern fest sind (da steht bei kleineren Zahlen eine `0`), so kann man dies direkt im Marker `{0}` mittels `#` und `0` angeben. Dabei steht `0` für eine feste und `#` für eine optionale Stelle.
+
+| Marker | Beispiele | Beschreibung |
+|---|---|---|
+| `{0}` | 0 1 10 100 | Die Zahlen sehen kann normal aus. |
+| `{0:#00}` | 00 01 10 100 | Die letzten zwei Ziffern müssen immer dastehen. Stehen mehr zur Verfügung, so werden diese auch ausgegeben. |
+| `{0:#000}` | 000 001 010 100 | Die letzten drei Ziffern müssen immer dastehen. Stehen mehr zur Verfügung, so werden diese auch ausgegeben. |
+| `{0:#0000}` | 0000 0001 0010 0100 | Die letzten vier Ziffern müssen immer dastehen. Stehen mehr zur Verfügung, so werden diese auch ausgegeben. |
+| `{0:00}` | 00 01 10 00 | Nur die letzten zwei Ziffern werden ausgegeben. Stehen mehr zur Verfügung, so wird abgeschnitten. Steht weniger zur Verfügung, so wird link mit 0 aufgefüllt. |
+| `{0:#,#0}` | 0 1 10 100 1.000 | Es wird nun ein Tausenderpunkt eingefügt. Auch Punkte für Millionen etc. werden eingefügt. |
+
+Mehr Informationen dazu [hier unter MSDN](https://msdn.microsoft.com/de-de/library/0c899ak8(v=vs.110).aspx).
+
+### Speicherordner
+
+Hier wird der Ordner angegeben, in der der neu erzeugte Updater abgespeichert wird.
+
+### BUILD
+
+Wenn alle Angaben getätigt sind, so baut der Updater Creator einen Updater zusammen und legt ihn an den angegebenen Ort ab. Es wird nicht dahingehend überprüft, ob alle getätigten Angaben korrekt oder die angegeben Server zugreifbar sind. Gegebenfalls funktioniert dann der Updater nicht.
+
+Der fertige Updater kann dann an den Endnutzern verteilt werden. Sie müssen diesen nur noch starten und können dann ohne Probleme den Ilaros Launcher installieren.
+
+## Datenhaltung
+
+Die Daten müssen jedes Mal neu in den Updater Creator eingegeben werden. Sobald der Updater erzeugt wurde, so befinden sich die Daten direkt eingebettet in dem Updater drin und können auch von außen nicht mehr bearbeitet werden (Einsehen ist nur unter Aufwand möglich).
+Der Updater verbindet sich direkt mit dem Server und lädt dann den kompletten Installer von dort runter und gibt die Konfigurationen direkt weiter. Der Installer funktioniert nur, wenn Konfigurationen übergeben wurden und löscht diese auch sofort wieder. Beim Installieren werden die Konfigurationen zusammen mit weiteren Launcherdaten zusammengepackt und sind somit nicht mehr ohne weiteres vom Endnutzer einseh- oder änderbar.
+
+Somit erhalten Launcher und Installer ihre Daten direkt von diesen Updater. Ändern lassen sich diese Informationen nur, wenn ein neuer Updater erzeugt wird, der dann den alten ersetzt. So wird dann beim nächsten richtigen Update der neue Updater heruntergeladen und Launcher und Installer bekommen ihre Daten.
