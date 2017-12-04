@@ -6,6 +6,8 @@
 4. [GET /settings/](#get-settings)
 5. [POST /settings/](#post-settings)
 6. [GET /dir/...](#get-dir)
+7. [GET /bg/](#get-bg)
+8. [GET /bg/`<file>`](#get-bgfile)
 
 # Launcher Web API
 
@@ -161,3 +163,19 @@ Filter=app,.exe,!img  ignoriert: [img], [app], [.exe], [.txt],
 ```
 
 Achtung: Bei Verwendung von `all` passt jede Datei (abhängig vom strict). Bei Verwendung von `!all` passt keine Datei mehr.
+
+## GET /bg/
+
+Liefert einem eine Liste aller vorhandenen Hintergrundbilder als JSON Liste zurück. Das immer verfügbare Standardbild wird nicht mit aufgelistet.
+
+Beispiel:
+```json
+[
+  "image-01.jpg",
+  "image-02.jpg"
+]
+```
+
+## GET /bg/`<file>`
+
+Liefert einem direkt die angegebene Bilddatei aus dem Hintergrundbilderordner. Es ist nur der Name angebbar, der von `/bg/` zurückgegeben wurde.
