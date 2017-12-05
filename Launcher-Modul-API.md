@@ -11,9 +11,13 @@
     2. [Netzwerkobjekt Net](#netzwerkobjekt-net)
         1. [$.Net.Cookie](#root-net-cookie)
         2. [$.Net.Error](#root-net-error)
-        3. [$.Net.](#root-net)
-        . [$.Net.](#root-net)
-        . [$.Net.](#root-net)
+        3. [$.Net.Request](#root-net-request)
+        4. [$.Net.Response](#root-net-response)
+        5. [$.Net.Status](#root-net-status)
+        6. [$.Net.Timeout](#root-net-timeout)
+        7. [$.Net.get(url)](#root-net-get)
+        8. [$.Net.ping(url)](#root-net-ping)
+        9. [$.Net.post(url, values)](#root-net-post)
 
 # Allgemeines
 
