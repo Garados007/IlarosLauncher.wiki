@@ -2,7 +2,8 @@
 
 1. [Allgemeines](#allgemeines)
 2. [Schnittstellen](#schnittstellen)
-  1. [Basisobjekt $](#basisobjekt-)
+    1. [Basisobjekt $](#basisobjekt-)
+    2. [Netzwerkobjekt Net](#netzwerkobjekt-net)
 
 # Allgemeines
 
@@ -113,7 +114,8 @@ if (!$.Net.Request.Contains("Pragma"))
 
 <tr valign="top"><td><code>Response</code></td><td>
 Die Liste aller Header, die der Server zurückgeschickt hat. Sie wird bei jedem Aufruf überschrieben und neu angelegt. Diese Liste ist ein <code>Dictionary&lt;string, string&gt;</code> nach <a href="https://msdn.microsoft.com/de-de/library/xfhwa508(v=vs.110).aspx" title="MSDN">.NET</a>. <pre lang="js">
-var expires = $.Net.Response.Contains("Expires") ? new Date($.Net.Response.Expires) : null;
+var expires = $.Net.Response.Contains("Expires") ? 
+  new Date($.Net.Response.Expires) : null;
 </pre>
 </td></tr>
 
