@@ -2,6 +2,7 @@
 
 1. [Allgemeines](#allgemeines)
 2. [Schnittstellen](#schnittstellen)
+  1. [Basisobjekt $](#basisobjekt-)
 
 # Allgemeines
 
@@ -70,6 +71,98 @@ Erstellt aus dem HTML-Code einen durchsuchbaren Baum. Der Baum entspricht der De
 <li><b>code</b>: <i>String</i> - Der HTML Code der verarbeitet werden soll.</li>
 </ul><pre lang="js">
 var tree = $.html(htmlCode);
+</pre>
+</td></tr>
+
+</tbody></table>
+
+## Netzwerkobjekt Net
+
+Die Schnittstelle für den Internetzugriff. Alle Einstellungen, die hier vorgenommen werden, gelten nur für das aktuelle Modul. Andere Module werden davon nicht beeinflusst.
+
+<table>
+<thead><tr><th>Name</th><th>Beschreibung</th></tr></thead>
+<tbody>
+
+<tr><td colspan="2"><b>Parameter</b></td></tr>
+
+<tr valign="top"><td><code>Cookie</code></td><td>
+Dies ist eine Liste aller Cookies, die bei der nächsten Abfrage mit abgesendet werden. Dabei wird nicht unterschieden, welcher Host das nun genau ist, sondern es werden alle Cookies zu jedem Host übermittelt.<br/>
+Neu vom Server gesetzte Cookies werden hier automatisch auch mit übernommen, dabei werden aber alle Restriktionen (Lebensdauer, Gültigkeitsbereich, etc.) ignoriert. Die Cookies bleiben solange erhalten wie das Modul arbeitet. Nach einem Neustart gehen alle verloren. <br/>
+Diese Liste ist ein <code>Dictionary&lt;string, string&gt;</code> nach <a href="https://msdn.microsoft.com/de-de/library/xfhwa508(v=vs.110).aspx" title="MSDN">.NET</a>. <pre lang="js">
+$.Net.Cookie.Clear();
+$.Net.Cookie["Access-Token"] = "0123456789abdef";
+</pre>
+</td></tr>
+
+<tr valign="top"><td><code>Error</code></td><td>
+Bei einem Fehler, der durch einem Aufruf von <code>get</code> oder <code>post</code> ausgelöst wurde, steht hier die Nachricht (String) dazu drin. Wenn kein Fehler ausgelöst wird, so steht hier einfach <code>null</code>. Achtung: Ein erneuter Aufruf von <code>get</code> oder <code>post</code> setzt diesen Wert zurück auf den neuen Wert.
+<pre lang="js">
+var result = $.Net.get("google.de/not-existing-page");
+if (result == null)
+  handleException($.Net.Error);
+</pre>
+</td></tr>
+
+<tr valign="top"><td><code>Request</code></td><td>
+Die Liste aller Header, die für die Anfrage genutzt wird. Die angegebenen Header werden zu den Standard-Headern hinzugefügt und überschreibt diese gegebenfalls. Diese Liste ist ein <code>Dictionary&lt;string, string&gt;</code> nach <a href="https://msdn.microsoft.com/de-de/library/xfhwa508(v=vs.110).aspx" title="MSDN">.NET</a>. <pre lang="js">
+if (!$.Net.Request.Contains("Pragma")) 
+  $.Net.Request.Add("Pragma", "no-cache");
+</pre>
+</td></tr>
+
+<tr valign="top"><td><code>Response</code></td><td>
+Die Liste aller Header, die der Server zurückgeschickt hat. Sie wird bei jedem Aufruf überschrieben und neu angelegt. Diese Liste ist ein <code>Dictionary&lt;string, string&gt;</code> nach <a href="https://msdn.microsoft.com/de-de/library/xfhwa508(v=vs.110).aspx" title="MSDN">.NET</a>. <pre lang="js">
+var expires = $.Net.Response.Contains("Expires") ? new Date($.Net.Response.Expires) : null;
+</pre>
+</td></tr>
+
+<tr valign="top"><td><code>Status</code></td><td>
+Der aktuelle Statuswert, der beim letzten Aufruf von <code>get</code> oder <code>set</code> vom Server zurückgegeben wurde. Es wird nur der Statuswert als <code>int</code> angegeben. Gab es einen Fehler, der aber nicht vom Server geliefert wurde, so steht der Wert auf <code>0</code>. <pre lang="js">
+var result = $.Net.get("google.de/not-existing-page");
+if (result == null && $.Net.Status == 404)
+  //do something
+</pre>
+</td></tr>
+
+<tr valign="top"><td><code>Timeout</code></td><td>
+Die Dauer in Millisekunden (int) bis ein Timeout bei einer Anfrage ausgelöst wird. Der Standardwert ist 100 Sekunden.<br/>
+Im Normalfall wird die gesamte Zeitspanne abgewartet, bis ein Server als nicht erreichbar markiert wird.
+<pre lang="js">
+$.Net.Timeout = 300 * 1000;
+var result = $.Net.get("slow-server.net");
+</pre>
+</td></tr>
+
+<tr><td colspan="2"><b>Methoden</b></td></tr>
+
+<tr valign="top"><td><code>get(url)</code></td><td>
+Ruft den Quellcode unter der angegebenen URL mit den aktuellen Einstellungen als GET Aufruf auf. Bei Fehlern wird <code>null</code> zurückgegeben. <ul>
+<li><b>url</b>: <i>String</i> - Die aufzurufende URL</li>
+</ul><pre lang="js">
+var result = $.Net.get("google.de");
+</pre>
+</td></tr>
+
+<tr valign="top"><td><code>ping(url)</code></td><td>
+Sendet einen Ping zu dem angegebenen Server über ICMP (Internet Control Message Protocol) und misst die Dauer in Millisekunden, bis es wieder zurückkommt. Im Fehlerfall und/oder eines Timeouts wird <code>null</code> zurückgegeben.
+<ul>
+<li><b>url</b>: <i>String</i> - Die aufzurufende URL</li>
+</ul><pre lang="js">
+if ($.Net.ping("myserver.com") != null)
+  handleOnlineServer();
+</pre>
+</td></tr>
+
+<tr valign="top"><td><code>post(url, values)</code></td><td>
+Ruft den Quellcode unter der angegebenen URL mit den aktuellen Einstellungen als POST Aufruf auf. Bei Fehlern wird <code>null</code> zurückgegeben. <ul>
+<li><b>url</b>: <i>String</i> - Die aufzurufende URL</li>
+<li><b>values</b>: <i>Object</i> - Eine Liste mit zusätzlichen Werten</li>
+</ul><pre lang="js">
+var result = $.Net.post("example.com/login", {
+  user: username,
+  pw: password
+});
 </pre>
 </td></tr>
 
