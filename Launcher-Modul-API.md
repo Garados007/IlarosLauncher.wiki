@@ -55,7 +55,7 @@ var result = $.Net.get("google.de");
 </pre>
 </td></tr>
 
-<tr valign="top"><td><code id="root-props">Props</code></td><td>
+<tr valign="top"><td><code>Props</code><a id="root-props"></a></td><td>
 Liste aller Umgebungswerte vom Launcher <pre lang="js">
 $.Props.GameServerIP = "127.0.0.1";
 </pre>
@@ -63,7 +63,7 @@ $.Props.GameServerIP = "127.0.0.1";
 
 <tr><td colspan="2"><b>Methoden</b></td></tr>
 
-<tr valign="top"><td><code id="root-event">event(type, key, value)</code></td><td>
+<tr valign="top"><td><code>event(type, key, value)</code><a id="root-event"></a></td><td>
 Signalisiert ein Event an dem Launcher. Die Oberfläche kann dann dieses Abrufen <ul>
 <li><b>type</b>: <i>String</i> - Die Art des Events das nun ausgelöst werden soll</li>
 <li><b>key</b>: <i>String</i> - Ein spezieller Schlüssel zu diesem Event</li>
@@ -73,7 +73,7 @@ $.Props.GameServerIP = "127.0.0.1";
 </pre>
 </td></tr>
 
-<tr valign="top"><td><code id="root-load">load(file)</code></td><td>
+<tr valign="top"><td><code>load(file)</code><a id="root-load"></a></td><td>
 Lädt ein Script aus dem aktuellen Skriptordner und führt dieses sofort aus. <ul>
 <li><b>file</b>: <i>String</i> - Der relative Pfad zur Scriptdatei</li>
 </ul><pre lang="js">
@@ -81,7 +81,7 @@ $.load("utils.js");
 </pre>
 </td></tr>
 
-<tr valign="top"><td><code id="root-html">html(code)</code></td><td>
+<tr valign="top"><td><code>html(code)</code><a id="root-html"></a></td><td>
 Erstellt aus dem HTML-Code einen durchsuchbaren Baum. Der Baum entspricht der Definition von der MaxLib Bibliothek. <ul>
 <li><b>code</b>: <i>String</i> - Der HTML Code der verarbeitet werden soll.</li>
 </ul><pre lang="js">
@@ -101,7 +101,7 @@ Die Schnittstelle für den Internetzugriff. Alle Einstellungen, die hier vorgeno
 
 <tr><td colspan="2"><b>Parameter</b></td></tr>
 
-<tr valign="top"><td><code id="root-net-cookie">Cookie</code></td><td>
+<tr valign="top"><td><code>Cookie</code><a id="root-net-cookie"></a></td><td>
 Dies ist eine Liste aller Cookies, die bei der nächsten Abfrage mit abgesendet werden. Dabei wird nicht unterschieden, welcher Host das nun genau ist, sondern es werden alle Cookies zu jedem Host übermittelt.<br/>
 Neu vom Server gesetzte Cookies werden hier automatisch auch mit übernommen, dabei werden aber alle Restriktionen (Lebensdauer, Gültigkeitsbereich, etc.) ignoriert. Die Cookies bleiben solange erhalten wie das Modul arbeitet. Nach einem Neustart gehen alle verloren. <br/>
 Diese Liste ist ein <code>Dictionary&lt;string, string&gt;</code> nach <a href="https://msdn.microsoft.com/de-de/library/xfhwa508(v=vs.110).aspx" title="MSDN">.NET</a>. <pre lang="js">
@@ -110,7 +110,7 @@ $.Net.Cookie["Access-Token"] = "0123456789abdef";
 </pre>
 </td></tr>
 
-<tr valign="top"><td><code id="root-net-error">Error</code></td><td>
+<tr valign="top"><td><code>Error</code><a id="root-net-error"></a></td><td>
 Bei einem Fehler, der durch einem Aufruf von <code>get</code> oder <code>post</code> ausgelöst wurde, steht hier die Nachricht (String) dazu drin. Wenn kein Fehler ausgelöst wird, so steht hier einfach <code>null</code>. Achtung: Ein erneuter Aufruf von <code>get</code> oder <code>post</code> setzt diesen Wert zurück auf den neuen Wert.
 <pre lang="js">
 var result = $.Net.get("google.de/not-existing-page");
@@ -119,21 +119,21 @@ if (result == null)
 </pre>
 </td></tr>
 
-<tr valign="top"><td><code id="root-net-request">Request</code></td><td>
+<tr valign="top"><td><code>Request</code><a id="root-net-request"></a></td><td>
 Die Liste aller Header, die für die Anfrage genutzt wird. Die angegebenen Header werden zu den Standard-Headern hinzugefügt und überschreibt diese gegebenfalls. Diese Liste ist ein <code>Dictionary&lt;string, string&gt;</code> nach <a href="https://msdn.microsoft.com/de-de/library/xfhwa508(v=vs.110).aspx" title="MSDN">.NET</a>. <pre lang="js">
 if (!$.Net.Request.Contains("Pragma")) 
   $.Net.Request.Add("Pragma", "no-cache");
 </pre>
 </td></tr>
 
-<tr valign="top"><td><code id="root-net-response">Response</code></td><td>
+<tr valign="top"><td><code>Response</code><a id="root-net-response"></a></td><td>
 Die Liste aller Header, die der Server zurückgeschickt hat. Sie wird bei jedem Aufruf überschrieben und neu angelegt. Diese Liste ist ein <code>Dictionary&lt;string, string&gt;</code> nach <a href="https://msdn.microsoft.com/de-de/library/xfhwa508(v=vs.110).aspx" title="MSDN">.NET</a>. <pre lang="js">
 var expires = $.Net.Response.Contains("Expires") ? 
   new Date($.Net.Response.Expires) : null;
 </pre>
 </td></tr>
 
-<tr valign="top"><td><code id="root-net-status">Status</code></td><td>
+<tr valign="top"><td><code>Status</code><a id="root-net-status"></a></td><td>
 Der aktuelle Statuswert, der beim letzten Aufruf von <code>get</code> oder <code>set</code> vom Server zurückgegeben wurde. Es wird nur der Statuswert als <code>int</code> angegeben. Gab es einen Fehler, der aber nicht vom Server geliefert wurde, so steht der Wert auf <code>0</code>. <pre lang="js">
 var result = $.Net.get("google.de/not-existing-page");
 if (result == null && $.Net.Status == 404)
@@ -141,7 +141,7 @@ if (result == null && $.Net.Status == 404)
 </pre>
 </td></tr>
 
-<tr valign="top"><td><code id="root-net-timeout">Timeout</code></td><td>
+<tr valign="top"><td><code>Timeout</code><a id="root-net-timeout"></a></td><td>
 Die Dauer in Millisekunden (int) bis ein Timeout bei einer Anfrage ausgelöst wird. Der Standardwert ist 100 Sekunden.<br/>
 Im Normalfall wird die gesamte Zeitspanne abgewartet, bis ein Server als nicht erreichbar markiert wird.
 <pre lang="js">
@@ -152,7 +152,7 @@ var result = $.Net.get("slow-server.net");
 
 <tr><td colspan="2"><b>Methoden</b></td></tr>
 
-<tr valign="top"><td><code id="root-net-get">get(url)</code></td><td>
+<tr valign="top"><td><code>get(url)</code><a id="root-net-get"></a></td><td>
 Ruft den Quellcode unter der angegebenen URL mit den aktuellen Einstellungen als GET Aufruf auf. Bei Fehlern wird <code>null</code> zurückgegeben. <ul>
 <li><b>url</b>: <i>String</i> - Die aufzurufende URL</li>
 </ul><pre lang="js">
@@ -160,7 +160,7 @@ var result = $.Net.get("google.de");
 </pre>
 </td></tr>
 
-<tr valign="top"><td><code id="root-net-ping">ping(url)</code></td><td>
+<tr valign="top"><td><code>ping(url)</code><a id="root-net-ping"></a></td><td>
 Sendet einen Ping zu dem angegebenen Server über ICMP (Internet Control Message Protocol) und misst die Dauer in Millisekunden, bis es wieder zurückkommt. Im Fehlerfall und/oder eines Timeouts wird <code>null</code> zurückgegeben.
 <ul>
 <li><b>url</b>: <i>String</i> - Die aufzurufende URL</li>
@@ -170,7 +170,7 @@ if ($.Net.ping("myserver.com") != null)
 </pre>
 </td></tr>
 
-<tr valign="top"><td><code id="root-net-post">post(url, values)</code></td><td>
+<tr valign="top"><td><code>post(url, values)</code><a id="root-net-post"></a></td><td>
 Ruft den Quellcode unter der angegebenen URL mit den aktuellen Einstellungen als POST Aufruf auf. Bei Fehlern wird <code>null</code> zurückgegeben. <ul>
 <li><b>url</b>: <i>String</i> - Die aufzurufende URL</li>
 <li><b>values</b>: <i>Object</i> - Eine Liste mit zusätzlichen Werten</li>
