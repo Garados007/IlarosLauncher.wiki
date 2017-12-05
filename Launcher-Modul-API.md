@@ -49,7 +49,7 @@ Alle Schnittstelle befinden sich gekappselt in diesem Objekt.
 
 <tr><td colspan="2"><b>Parameter</b></td></tr>
 
-<tr valign="top"><td><code id="root-net">Net</code></td><td>
+<tr valign="top"><td><code>Net</code><a id="root-net"></a></td><td>
 Zugriff auf verschiedene Internetfunktionen <pre lang="js">
 var result = $.Net.get("google.de");
 </pre>
