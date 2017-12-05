@@ -18,6 +18,8 @@
         7. [$.Net.get(url)](#root-net-get)
         8. [$.Net.ping(url)](#root-net-ping)
         9. [$.Net.post(url, values)](#root-net-post)
+    3. [Umgebungsvariablen Props](#umgebungsvariablen-props)
+        1. [$.Props.GameServerIP](#root-props-gameserverip)
 
 # Allgemeines
 
@@ -181,5 +183,29 @@ var result = $.Net.post("example.com/login", {
 });
 </pre>
 </td></tr>
+
+</tbody></table>
+
+## Umgebungsvariablen Props
+
+Die Schnittstelle für bestimmte Werte des Launchers.
+
+<table>
+<thead><tr><th>Name</th><th>Beschreibung</th></tr></thead>
+<tbody>
+
+<tr><td colspan="2"><b>Parameter</b></td></tr>
+
+<tr valign="top"><td><code>GameServerIP</code><a id="root-props-gameserverip"></a></td><td>
+Ein String, welcher die aktuelle IP des Spielservers angibt. Wenn der Spielserver noch nicht abgerufen wurde, dann ist der Wert <code>null</code>, ist er aber aktuell verfügbar (offline, oder IP lässt sich nicht abrufen) so ist der Wert <code>""</code> (leerer String).<br/>
+Wenn der Wert geändert wird, so wird auch gleichzeitig das passende Event ausgelöst.
+<pre lang="js">
+if ($.Net.ping(ip))
+  $.Props.GameServerIP = ip;
+else $.Props.GameServerIP = "";
+</pre>
+</td></tr>
+
+<tr><td colspan="2"><b>Methoden</b></td></tr>
 
 </tbody></table>
