@@ -5,9 +5,9 @@
     1. [Basisobjekt $](#basisobjekt-)
         1. [$.Net](#root-net)
         2. [$.Props](#root-props)
-        3. [$.event(type, key, value)](#root-event)
-        4. [$.load(file)](#root-load)
-        5. [$.html(code)](#root-html)
+        3. [$.Event(type, key, value)](#root-event)
+        4. [$.Load(file)](#root-load)
+        5. [$.Html(code)](#root-html)
     2. [Netzwerkobjekt Net](#netzwerkobjekt-net)
         1. [$.Net.Cookie](#root-net-cookie)
         2. [$.Net.Error](#root-net-error)
@@ -15,9 +15,9 @@
         4. [$.Net.Response](#root-net-response)
         5. [$.Net.Status](#root-net-status)
         6. [$.Net.Timeout](#root-net-timeout)
-        7. [$.Net.get(url)](#root-net-get)
-        8. [$.Net.ping(url)](#root-net-ping)
-        9. [$.Net.post(url, values)](#root-net-post)
+        7. [$.Net.Get(url)](#root-net-get)
+        8. [$.Net.Ping(url)](#root-net-ping)
+        9. [$.Net.Post(url, values)](#root-net-post)
     3. [Umgebungsvariablen Props](#umgebungsvariablen-props)
         1. [$.Props.GameServerIP](#root-props-gameserverip)
 
@@ -53,7 +53,7 @@ Alle Schnittstelle befinden sich gekappselt in diesem Objekt.
 
 <tr valign="top"><td><code>Net</code><a id="root-net"></a></td><td>
 Zugriff auf verschiedene Internetfunktionen <pre lang="js">
-var result = $.Net.get("google.de");
+var result = $.Net.Get("google.de");
 </pre>
 </td></tr>
 
@@ -65,29 +65,30 @@ $.Props.GameServerIP = "127.0.0.1";
 
 <tr><td colspan="2"><b>Methoden</b></td></tr>
 
-<tr valign="top"><td><code>event(type, key, value)</code><a id="root-event"></a></td><td>
+<tr valign="top"><td><code>Event(type, key, value)</code><a id="root-event"></a></td><td>
 Signalisiert ein Event an dem Launcher. Die Oberfläche kann dann dieses Abrufen <ul>
 <li><b>type</b>: <i>String</i> - Die Art des Events das nun ausgelöst werden soll</li>
 <li><b>key</b>: <i>String</i> - Ein spezieller Schlüssel zu diesem Event</li>
 <li><b>value</b>: <i>Int, String, Bool, null</i> - Der Wert zu diesem Event</li>
 </ul><pre lang="js">
-$.Props.GameServerIP = "127.0.0.1";
+$.Event("my-event1", newCount, 218);
+$.Event("my-event2", newInfo, "apple");
 </pre>
 </td></tr>
 
-<tr valign="top"><td><code>load(file)</code><a id="root-load"></a></td><td>
+<tr valign="top"><td><code>Load(file)</code><a id="root-load"></a></td><td>
 Lädt ein Script aus dem aktuellen Skriptordner und führt dieses sofort aus. <ul>
 <li><b>file</b>: <i>String</i> - Der relative Pfad zur Scriptdatei</li>
 </ul><pre lang="js">
-$.load("utils.js");
+$.Load("utils.js");
 </pre>
 </td></tr>
 
-<tr valign="top"><td><code>html(code)</code><a id="root-html"></a></td><td>
+<tr valign="top"><td><code>Html(code)</code><a id="root-html"></a></td><td>
 Erstellt aus dem HTML-Code einen durchsuchbaren Baum. Der Baum entspricht der Definition von der MaxLib Bibliothek. <ul>
 <li><b>code</b>: <i>String</i> - Der HTML Code der verarbeitet werden soll.</li>
 </ul><pre lang="js">
-var tree = $.html(htmlCode);
+var tree = $.Html(htmlCode);
 </pre>
 </td></tr>
 
@@ -115,7 +116,7 @@ $.Net.Cookie["Access-Token"] = "0123456789abdef";
 <tr valign="top"><td><code>Error</code><a id="root-net-error"></a></td><td>
 Bei einem Fehler, der durch einem Aufruf von <code>get</code> oder <code>post</code> ausgelöst wurde, steht hier die Nachricht (String) dazu drin. Wenn kein Fehler ausgelöst wird, so steht hier einfach <code>null</code>. Achtung: Ein erneuter Aufruf von <code>get</code> oder <code>post</code> setzt diesen Wert zurück auf den neuen Wert.
 <pre lang="js">
-var result = $.Net.get("google.de/not-existing-page");
+var result = $.Net.Get("google.de/not-existing-page");
 if (result == null)
   handleException($.Net.Error);
 </pre>
@@ -137,7 +138,7 @@ var expires = $.Net.Response.Contains("Expires") ?
 
 <tr valign="top"><td><code>Status</code><a id="root-net-status"></a></td><td>
 Der aktuelle Statuswert, der beim letzten Aufruf von <code>get</code> oder <code>set</code> vom Server zurückgegeben wurde. Es wird nur der Statuswert als <code>int</code> angegeben. Gab es einen Fehler, der aber nicht vom Server geliefert wurde, so steht der Wert auf <code>0</code>. <pre lang="js">
-var result = $.Net.get("google.de/not-existing-page");
+var result = $.Net.Get("google.de/not-existing-page");
 if (result == null && $.Net.Status == 404)
   //do something
 </pre>
@@ -148,36 +149,36 @@ Die Dauer in Millisekunden (int) bis ein Timeout bei einer Anfrage ausgelöst wi
 Im Normalfall wird die gesamte Zeitspanne abgewartet, bis ein Server als nicht erreichbar markiert wird.
 <pre lang="js">
 $.Net.Timeout = 300 * 1000;
-var result = $.Net.get("slow-server.net");
+var result = $.Net.Get("slow-server.net");
 </pre>
 </td></tr>
 
 <tr><td colspan="2"><b>Methoden</b></td></tr>
 
-<tr valign="top"><td><code>get(url)</code><a id="root-net-get"></a></td><td>
+<tr valign="top"><td><code>Get(url)</code><a id="root-net-get"></a></td><td>
 Ruft den Quellcode unter der angegebenen URL mit den aktuellen Einstellungen als GET Aufruf auf. Bei Fehlern wird <code>null</code> zurückgegeben. <ul>
 <li><b>url</b>: <i>String</i> - Die aufzurufende URL</li>
 </ul><pre lang="js">
-var result = $.Net.get("google.de");
+var result = $.Net.Get("google.de");
 </pre>
 </td></tr>
 
-<tr valign="top"><td><code>ping(url)</code><a id="root-net-ping"></a></td><td>
+<tr valign="top"><td><code>Ping(url)</code><a id="root-net-ping"></a></td><td>
 Sendet einen Ping zu dem angegebenen Server über ICMP (Internet Control Message Protocol) und misst die Dauer in Millisekunden, bis es wieder zurückkommt. Im Fehlerfall und/oder eines Timeouts wird <code>null</code> zurückgegeben.
 <ul>
 <li><b>url</b>: <i>String</i> - Die aufzurufende URL</li>
 </ul><pre lang="js">
-if ($.Net.ping("myserver.com") != null)
+if ($.Net.Ping("myserver.com") != null)
   handleOnlineServer();
 </pre>
 </td></tr>
 
-<tr valign="top"><td><code>post(url, values)</code><a id="root-net-post"></a></td><td>
+<tr valign="top"><td><code>Post(url, values)</code><a id="root-net-post"></a></td><td>
 Ruft den Quellcode unter der angegebenen URL mit den aktuellen Einstellungen als POST Aufruf auf. Bei Fehlern wird <code>null</code> zurückgegeben. <ul>
 <li><b>url</b>: <i>String</i> - Die aufzurufende URL</li>
 <li><b>values</b>: <i>Object</i> - Eine Liste mit zusätzlichen Werten</li>
 </ul><pre lang="js">
-var result = $.Net.post("example.com/login", {
+var result = $.Net.Post("example.com/login", {
   user: username,
   pw: password
 });
@@ -200,7 +201,7 @@ Die Schnittstelle für bestimmte Werte des Launchers.
 Ein String, welcher die aktuelle IP des Spielservers angibt. Wenn der Spielserver noch nicht abgerufen wurde, dann ist der Wert <code>null</code>, ist er aber aktuell verfügbar (offline, oder IP lässt sich nicht abrufen) so ist der Wert <code>""</code> (leerer String).<br/>
 Wenn der Wert geändert wird, so wird auch gleichzeitig das passende Event ausgelöst.
 <pre lang="js">
-if ($.Net.ping(ip))
+if ($.Net.Ping(ip))
   $.Props.GameServerIP = ip;
 else $.Props.GameServerIP = "";
 </pre>
