@@ -8,6 +8,7 @@
         3. [$.Event(type, key, value)](#root-event)
         4. [$.Load(file)](#root-load)
         5. [$.Html(code)](#root-html)
+        6. [$.Log(text)](#root-log)
     2. [Netzwerkobjekt Net](#netzwerkobjekt-net)
         1. [$.Net.Cookie](#root-net-cookie)
         2. [$.Net.Error](#root-net-error)
@@ -89,6 +90,17 @@ Erstellt aus dem HTML-Code einen durchsuchbaren Baum. Der Baum entspricht der De
 <li><b>code</b>: <i>String</i> - Der HTML Code der verarbeitet werden soll.</li>
 </ul><pre lang="js">
 var tree = $.Html(htmlCode);
+</pre>
+</td></tr>
+
+<tr valign="top"><td><code>Log(text)</code><a id="root-log"></a></td><td>
+Protokolliert den angegebenen Text in der Logdatei unter `Logs\Modules`. Jedes Modul hat seine eigene Logdatei. Vor jedem Log wird automatisch ein Datumspräfix davor gesetzt und in einer neuen Zeile geschrieben.
+Diese Methode funktioniert nur, wenn der Launcher in der Debug-Konfiguration erstellt wurde. Ansonsten macht diese Methode einfach nichts.
+<ul>
+<li><b>text</b>: <i>String</i> - Der auszugebende Text.</li>
+</ul><pre lang="js">
+var ping = $.Net.Ping("google.de");
+$.Log("Ping to Google: " + ping + "ms");
 </pre>
 </td></tr>
 
