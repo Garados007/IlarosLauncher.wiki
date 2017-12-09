@@ -8,6 +8,7 @@
 6. [GET /dir/...](#get-dir)
 7. [GET /bg/](#get-bg)
 8. [GET /bg/`<file>`](#get-bgfile)
+9. [GET /run-wow/](#get-run-wow)
 
 # Launcher Web API
 
@@ -179,3 +180,7 @@ Beispiel:
 ## GET /bg/`<file>`
 
 Liefert einem direkt die angegebene Bilddatei aus dem Hintergrundbilderordner. Es ist nur der Name angebbar, der von `/bg/` zurückgegeben wurde.
+
+## GET /run-wow/
+
+Die zuvor eingestellte Wow.exe wird gestartet. Ist die nicht verhanden oder nicht eingestellt, dann geschieht nichts. Es gibt keine Rückgabe, da dies nur ein Steuerbefehl ist.
