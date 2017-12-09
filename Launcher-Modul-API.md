@@ -94,7 +94,7 @@ var tree = $.Html(htmlCode);
 </td></tr>
 
 <tr valign="top"><td><code>Log(text)</code><a id="root-log"></a></td><td>
-Protokolliert den angegebenen Text in der Logdatei unter `Logs\Modules`. Jedes Modul hat seine eigene Logdatei. Vor jedem Log wird automatisch ein Datumspräfix davor gesetzt und in einer neuen Zeile geschrieben.
+Protokolliert den angegebenen Text in der Logdatei unter `Logs\Modules` . Jedes Modul hat seine eigene Logdatei. Vor jedem Log wird automatisch ein Datumspräfix davor gesetzt und in einer neuen Zeile geschrieben.<br/>
 Diese Methode funktioniert nur, wenn der Launcher in der Debug-Konfiguration erstellt wurde. Ansonsten macht diese Methode einfach nichts.
 <ul>
 <li><b>text</b>: <i>String</i> - Der auszugebende Text.</li>
