@@ -9,6 +9,7 @@
 7. [GET /bg/](#get-bg)
 8. [GET /bg/`<file>`](#get-bgfile)
 9. [GET /run-wow/](#get-run-wow)
+10. [GET /run-url/](#get-run-url)
 
 # Launcher Web API
 
@@ -184,3 +185,7 @@ Liefert einem direkt die angegebene Bilddatei aus dem Hintergrundbilderordner. E
 ## GET /run-wow/
 
 Die zuvor eingestellte Wow.exe wird gestartet. Ist die nicht verhanden oder nicht eingestellt, dann geschieht nichts. Es gibt keine Rückgabe, da dies nur ein Steuerbefehl ist.
+
+## GET /run-url/
+
+Öffnet eine URL, die als `url` GET Parameter übermittelt wurde mit dem Standardbrowser. Es werden nur URLs geöffnet, die den Präfix `http://` oder `https://` haben. Alle anderen Eingaben werden ignoriert.
