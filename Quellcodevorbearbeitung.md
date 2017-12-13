@@ -12,6 +12,8 @@
     8. [$.wget(url: String) : String](#wgeturl-string--string)
     9. [$.wpost(url: String, value: JsObject) : String](#wposturl-string-value-jsobject--string)
     10. [$.Write(text: String)](#writetext-string)
+    11. [$.LauncherVersion : String](#launcherversion--string)
+    12. [$.PackageVersion : String](#packageversion--string)
 
 ## Allgemeines
 
@@ -113,3 +115,11 @@ Kurzschreibweise zu [`$.WebPost`](#webposturl-string-value-jsobject--string).
 ```js
 $.Write("Hallo Welt");
 ```
+
+### $.LauncherVersion : String
+
+Liefert einem die aktuelle Versionsnummer des Launchers im Format `x.x.x.x`.
+
+### $.PackageVersion : String
+
+Liefert einem die aktuelle Versionsnummer des gesamten Pakets im Format `x.x.x`.
