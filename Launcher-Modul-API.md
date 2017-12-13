@@ -107,7 +107,7 @@ $.Log("Ping to Google: " + ping + "ms");
 </td></tr>
 
 <tr valign="top"><td><code>Server(group, name)</code><a id="root-server"></a></td><td>
-Ruft eine fest definierte Variable vom Server ab und gibt deren Wert zurück. Ein Schreibzugriff ist nicht möglich.
+Ruft eine fest definierte Variable vom Server ab und gibt deren Wert zurück. Ein Schreibzugriff ist nicht möglich. Die Werte für diese Funktion stammen vom Updateserver.
 <ul>
 <li><b>group</b>: <i>String</i> - Die Gruppe in der die Variable liegt.</li>
 <li><b>name</b>: <i>String</i> - Der Name in der die Variable liegt.</li>
@@ -118,7 +118,7 @@ if ($.Server("events", "activate-easter-event"))
 </td></tr>
 
 <tr valign="top"><td><code>User(group, name)</code><a id="root-user"></a></td><td>
-Ruft eine benutzerdefinierte Variable ab und gibt deren Wert zurück. Ein Schreibzugriff ist nicht möglich.
+Ruft eine benutzerdefinierte Variable ab und gibt deren Wert zurück. Ein Schreibzugriff ist nicht möglich. Die Werte für diese Funktion werden durch die Oberfläche des Launchers definiert.
 <ul>
 <li><b>group</b>: <i>String</i> - Die Gruppe in der die Variable liegt.</li>
 <li><b>name</b>: <i>String</i> - Der Name in der die Variable liegt.</li>
