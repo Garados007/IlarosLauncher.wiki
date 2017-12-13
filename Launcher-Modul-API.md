@@ -23,6 +23,7 @@
         9. [$.Net.Post(url, values)](#root-net-post)
     3. [Umgebungsvariablen Props](#umgebungsvariablen-props)
         1. [$.Props.GameServerIP](#root-props-gameserverip)
+        2. [$.Props.Version](#root-props-version)
 
 # Allgemeines
 
@@ -239,6 +240,13 @@ Wenn der Wert geändert wird, so wird auch gleichzeitig das passende Event ausge
 if ($.Net.Ping(ip))
   $.Props.GameServerIP = ip;
 else $.Props.GameServerIP = "";
+</pre>
+</td></tr>
+
+<tr valign="top"><td><code>Version</code><a id="root-props-version"></a></td><td>
+Liefert einem die aktuelle Versionsnummer des gesamten Pakets als String im Format x.x.x. Diese Property ist nur lesbar.
+<pre lang="js">
+var version = $.Props.Version; //z.B. "1.0.0"
 </pre>
 </td></tr>
 
