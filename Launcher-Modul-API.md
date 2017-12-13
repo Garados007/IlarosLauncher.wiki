@@ -9,6 +9,8 @@
         4. [$.Load(file)](#root-load)
         5. [$.Html(code)](#root-html)
         6. [$.Log(text)](#root-log)
+        7. [$.Server(group, name)](#root-server)
+        8. [$.User(group, name)](#root-server)
     2. [Netzwerkobjekt Net](#netzwerkobjekt-net)
         1. [$.Net.Cookie](#root-net-cookie)
         2. [$.Net.Error](#root-net-error)
@@ -101,6 +103,27 @@ Diese Methode funktioniert nur, wenn der Launcher in der Debug-Konfiguration ers
 </ul><pre lang="js">
 var ping = $.Net.Ping("google.de");
 $.Log("Ping to Google: " + ping + "ms");
+</pre>
+</td></tr>
+
+<tr valign="top"><td><code>Server(group, name)</code><a id="root-server"></a></td><td>
+Ruft eine fest definierte Variable vom Server ab und gibt deren Wert zurück. Ein Schreibzugriff ist nicht möglich.
+<ul>
+<li><b>group</b>: <i>String</i> - Die Gruppe in der die Variable liegt.</li>
+<li><b>name</b>: <i>String</i> - Der Name in der die Variable liegt.</li>
+</ul><pre lang="js">
+if ($.Server("events", "activate-easter-event"))
+  //do some stuff
+</pre>
+</td></tr>
+
+<tr valign="top"><td><code>User(group, name)</code><a id="root-user"></a></td><td>
+Ruft eine benutzerdefinierte Variable ab und gibt deren Wert zurück. Ein Schreibzugriff ist nicht möglich.
+<ul>
+<li><b>group</b>: <i>String</i> - Die Gruppe in der die Variable liegt.</li>
+<li><b>name</b>: <i>String</i> - Der Name in der die Variable liegt.</li>
+</ul><pre lang="js">
+var name = $.User("names", "default-user-name");
 </pre>
 </td></tr>
 
