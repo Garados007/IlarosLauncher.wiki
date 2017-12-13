@@ -10,7 +10,7 @@ Folgende Ordnerstrukturen werden vom Projekt erzeugt oder genutzt.
 	- **fileinfo.exe** - Diese Anwendung liefert Versionsnummern von Programmen
 	- **IlarosLauncher.exe** - Der eigentliche Launcher
 	- **IlarosLauncher.Update.exe** - Kann Updates herunterladen, wenn aktiviert kopiert es sich nach %TEMP%
-        - **[package.version]** - Die aktuelle Versionsinformation des Pakets (wird vom Updater erzeugt)
+	- **[package.version]** - Die aktuelle Versionsinformation des Pakets (wird vom Updater erzeugt)
 	- **[libs]** - Diverse Bibliotheken
 
 - **%TEMP%** - hier werden Daten nur kurzfristig abgelegt und bald darauf wieder gelöscht
