@@ -87,8 +87,10 @@ Hier können Einstellungen gespeichert werde. Jedoch immer nur eine Einstellung 
 group=Gruppenname
 setting=Einstellungsname
 value=Neuer Wert
-type=Der Typ des neuen Werts (nur int, float, bool, string)
+type=Der Typ des neuen Werts (nur int, float, bool, string, null)
 ```
+
+Der Typ `null` löscht den einzelnen Eintrag und der Wert von `value` wird dabei ignoriert.
 
 ## GET /dir/...
 
